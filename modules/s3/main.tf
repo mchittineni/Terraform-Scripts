@@ -23,12 +23,12 @@ resource "aws_kms_key" "s3" {
     Version = "2012-10-17"
     Statement = [
       {
-        Sid = "Enable IAM User Permissions"
+        Sid    = "Enable IAM User Permissions"
         Effect = "Allow"
         Principal = {
           AWS = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:root"
         }
-        Action = "kms:*"
+        Action   = "kms:*"
         Resource = "*"
       }
     ]
@@ -119,8 +119,8 @@ resource "aws_s3_bucket_policy" "website" {
     Version = "2012-10-17"
     Statement = [
       {
-        Sid       = "AllowCloudFrontServicePrincipalReadOnly"
-        Effect    = "Allow"
+        Sid    = "AllowCloudFrontServicePrincipalReadOnly"
+        Effect = "Allow"
         Principal = {
           CanonicalUser = var.cloudfront_origin_access_identity_s3_canonical_user_id
         }
@@ -149,7 +149,7 @@ resource "aws_s3_bucket_replication_configuration" "website" {
 
     source_selection_criteria {
       sse_kms_encrypted_objects {
-        enabled = true
+        status = "Enabled"
       }
     }
   }
