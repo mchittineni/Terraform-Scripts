@@ -65,7 +65,7 @@ resource "aws_secretsmanager_secret_version" "website" {
   secret_id = aws_secretsmanager_secret.website.id
   secret_string = jsonencode({
     DistributionId = var.distribution_id
-    S3Bucket      = var.s3_bucket_name
+    S3Bucket       = var.s3_bucket_name
   })
 }
 
@@ -88,11 +88,11 @@ resource "aws_secretsmanager_secret_policy" "website" {
         Principal = {
           AWS = "*"
         }
-        Action = "secretsmanager:*"
+        Action   = "secretsmanager:*"
         Resource = "*"
         Condition = {
           Bool = {
-            "aws:SecureTransport": "false"
+            "aws:SecureTransport" : "false"
           }
         }
       }
