@@ -30,7 +30,7 @@ variable "distribution_id" {
 variable "s3_bucket_name" {
   description = "The name of the S3 bucket"
   type        = string
-} 
+}
 
 variable "rotation_lambda_arn" {
   description = "The name of the S3 bucket"
