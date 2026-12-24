@@ -31,7 +31,7 @@ variable "secret_name" {
   description = "Name of the secret to store distribution and bucket info"
   type        = string
   default     = "PortfolioSecret"
-} 
+}
 
 variable "rotation_lambda_arn" {
   description = "ARN of the Lambda function for secret rotation"
