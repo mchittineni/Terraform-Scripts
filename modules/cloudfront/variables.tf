@@ -24,7 +24,7 @@ variable "s3_bucket_domain_name" {
 variable "logging_bucket_domain_name" {
   description = "The domain name of the S3 bucket for CloudFront logs"
   type        = string
-} 
+}
 
 variable "response_headers_policy_id" {
   description = "The ID of the CloudFront response headers policy to attach to the distribution."

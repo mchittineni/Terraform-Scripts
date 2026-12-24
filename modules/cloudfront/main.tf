@@ -109,22 +109,6 @@ resource "aws_cloudfront_origin_access_identity" "failover" {
   comment = "OAI for ${var.project_name} CloudFront failover"
 }
 
-resource "aws_cloudfront_origin_group" "website" {
-  origin_id = "OriginGroup1"
-
-  failover_criteria {
-    status_codes = [403, 404, 500, 502, 503, 504]
-  }
-
-  member {
-    origin_id = "S3Origin"
-  }
-
-  member {
-    origin_id = "FailoverOrigin"
-  }
-}
-
 resource "aws_cloudfront_distribution" "website" {
   # checkov:skip=CKV2_AWS_47: ADD REASON
   # checkov:skip=CKV2_AWS_32: ADD REASON
@@ -164,7 +148,7 @@ resource "aws_cloudfront_distribution" "website" {
   }
 
   origin_group {
-    origin_id = aws_cloudfront_origin_group.website.origin_id
+    origin_id = "OriginGroup1"
 
     failover_criteria {
       status_codes = [403, 404, 500, 502, 503, 504]
@@ -195,16 +179,16 @@ resource "aws_cloudfront_distribution" "website" {
   }
 
   custom_error_response {
-    error_code         = 403
-    response_code      = 200
-    response_page_path = "/index.html"
+    error_code            = 403
+    response_code         = 200
+    response_page_path    = "/index.html"
     error_caching_min_ttl = 10
   }
 
   custom_error_response {
-    error_code         = 404
-    response_code      = 200
-    response_page_path = "/index.html"
+    error_code            = 404
+    response_code         = 200
+    response_page_path    = "/index.html"
     error_caching_min_ttl = 10
   }
 
@@ -221,8 +205,8 @@ resource "aws_cloudfront_distribution" "website" {
     minimum_protocol_version = "TLSv1.2_2021"
   }
 
-  web_acl_id = var.wafv2_web_acl_arn 
-  
+  web_acl_id = var.wafv2_web_acl_arn
+
   logging_config {
     include_cookies = false
     bucket          = var.logging_bucket_domain_name
